@@ -1,4 +1,4 @@
-import os
+﻿import os
 from dotenv import load_dotenv
 
 from pathlib import Path
@@ -14,7 +14,6 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-r2mak@ddfm@05ws3k5$)j^ok(d-%d++kh@zu(e0#730om5ws#k'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
