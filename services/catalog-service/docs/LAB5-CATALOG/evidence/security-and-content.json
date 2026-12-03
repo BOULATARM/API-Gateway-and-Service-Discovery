@@ -1,0 +1,19 @@
+{
+  "files_scanned": 57,
+  "credential_pattern_findings": [],
+  "manual_scope": "No .env, active SQLite, compiled artifact or individual .git selected. Java/security configuration imported unchanged. Existing team code not remediated. Pattern scan is not a guarantee of universal secret detection.",
+  "trailing_whitespace": [],
+  "untracked_diff_check_findings": [],
+  "publication_review": {
+    "personal_paths_sanitized": [
+      "services/catalog-service/docs/LAB5-CATALOG/evidence/catalog-8082-startup.txt",
+      "services/catalog-service/docs/LAB5-CATALOG/evidence/catalog-relocated-startup.txt",
+      "services/catalog-service/docs/LAB5-CATALOG/evidence/git-final.txt",
+      "services/catalog-service/docs/LAB5-CATALOG/evidence/maven-package.txt",
+      "services/catalog-service/docs/LAB5-CATALOG/evidence/maven-summary.json"
+    ],
+    "literal_jwt_private_key_or_token_findings": [],
+    "demo_database": "Seven demonstration products only; integrity ok; no account table.",
+    "historical_evidence": "Phase2 results retained; local paths anonymized. No tests rerun."
+  }
+}

@@ -1,0 +1,20 @@
+git rev-parse --show-toplevel
+<collective-repository>
+exit=0
+
+git branch --show-current
+codex/lab5-catalog-integration
+exit=0
+
+git status --short
+?? services/catalog-service/
+exit=0
+
+git diff --check
+exit=0
+
+git diff --stat
+exit=0
+
+git diff --cached --stat
+exit=0
