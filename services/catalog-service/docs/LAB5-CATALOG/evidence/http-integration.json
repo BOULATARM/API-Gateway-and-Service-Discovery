@@ -1,0 +1,2121 @@
+{
+  "gateway_port": 8088,
+  "initial_port": 8082,
+  "relocated_port": 9192,
+  "observations": [
+    {
+      "name": "unregistered_503",
+      "status": 503,
+      "json": {
+        "detail": "Service unavailable: catalog-service"
+      },
+      "content_type": "application/json",
+      "allow_origin": null
+    },
+    {
+      "name": "register_8082",
+      "status": 200,
+      "json": {
+        "message": "Service registered successfully",
+        "name": "catalog-service",
+        "address": "http://127.0.0.1:8082"
+      },
+      "content_type": "application/json",
+      "allow_origin": null
+    },
+    {
+      "name": "registry_8082",
+      "status": 200,
+      "json": {
+        "services": {
+          "catalog-service": "http://127.0.0.1:8082"
+        }
+      },
+      "content_type": "application/json",
+      "allow_origin": null
+    },
+    {
+      "name": "all_products",
+      "path": "/products",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "product_by_id",
+      "path": "/products/1",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": {
+          "id": 1,
+          "name": "ThinkPad Laptop",
+          "category": "Electronics",
+          "price": 8499.0,
+          "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+          "description": "Business laptop"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": {
+          "id": 1,
+          "name": "ThinkPad Laptop",
+          "category": "Electronics",
+          "price": 8499.0,
+          "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+          "description": "Business laptop"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "search_name",
+      "path": "/products?search=Laptop",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "search_description",
+      "path": "/products?search=Business",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "category",
+      "path": "/products?category=Electronics",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "min_price",
+      "path": "/products?minPrice=100",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "max_price",
+      "path": "/products?maxPrice=9000",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "bounds",
+      "path": "/products?minPrice=100&maxPrice=9000",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "sort_name_asc",
+      "path": "/products?sort=name&direction=asc",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "sort_name_desc",
+      "path": "/products?sort=name&direction=desc",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "sort_price_asc",
+      "path": "/products?sort=price&direction=asc",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "sort_price_desc",
+      "path": "/products?sort=price&direction=desc",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "combined",
+      "path": "/products?search=Laptop&category=Electronics&minPrice=0&maxPrice=999999&sort=price&direction=desc",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "empty",
+      "path": "/products?search=lab5_no_such_product_943",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "escaped_like",
+      "path": "/products?search=%25_%21",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "negative_price",
+      "path": "/products?minPrice=-1",
+      "method": "GET",
+      "direct": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:52.961Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.151Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "inverted_bounds",
+      "path": "/products?minPrice=9&maxPrice=2",
+      "method": "GET",
+      "direct": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.159Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.349Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "invalid_sort",
+      "path": "/products?sort=id",
+      "method": "GET",
+      "direct": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.355Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.537Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "invalid_direction",
+      "path": "/products?direction=sideways",
+      "method": "GET",
+      "direct": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.544Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.864Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "invalid_price",
+      "path": "/products?minPrice=nope",
+      "method": "GET",
+      "direct": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:53.893Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 400,
+        "json": {
+          "timestamp": "2026-12-03T22:01:54.148Z",
+          "status": 400,
+          "error": "Bad Request",
+          "path": "/products"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "missing_product",
+      "path": "/products/999999999",
+      "method": "GET",
+      "direct": {
+        "status": 404,
+        "json": {
+          "timestamp": "2026-12-03T22:01:54.156Z",
+          "status": 404,
+          "error": "Not Found",
+          "path": "/products/999999999"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 404,
+        "json": {
+          "timestamp": "2026-12-03T22:01:54.318Z",
+          "status": 404,
+          "error": "Not Found",
+          "path": "/products/999999999"
+        },
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "admin_bearer_forwarded",
+      "path": "/products",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "invalid_bearer_forwarded",
+      "path": "/products",
+      "method": "GET",
+      "direct": {
+        "status": 401,
+        "json": "",
+        "content_type": null,
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 401,
+        "json": "",
+        "content_type": null,
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "write_without_token",
+      "path": "/products",
+      "method": "POST",
+      "direct": {
+        "status": 401,
+        "json": "",
+        "content_type": null,
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 401,
+        "json": "",
+        "content_type": null,
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "user_write_refused",
+      "path": "/products",
+      "method": "POST",
+      "direct": {
+        "status": 403,
+        "json": "",
+        "content_type": null,
+        "allow_origin": null
+      },
+      "gateway": {
+        "status": 403,
+        "json": "",
+        "content_type": null,
+        "allow_origin": null
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "cors_5173",
+      "path": "/products",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": "http://localhost:5173"
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": "http://localhost:5173"
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "cors_5174",
+      "path": "/products",
+      "method": "GET",
+      "direct": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": "http://localhost:5174"
+      },
+      "gateway": {
+        "status": 200,
+        "json": [
+          {
+            "id": 1,
+            "name": "ThinkPad Laptop",
+            "category": "Electronics",
+            "price": 8499.0,
+            "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+            "description": "Business laptop"
+          },
+          {
+            "id": 2,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 199.0,
+            "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+            "description": "Wireless optical mouse"
+          },
+          {
+            "id": 3,
+            "name": "Mechanical Keyboard",
+            "category": "Accessories",
+            "price": 599.0,
+            "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+            "description": "Mechanical keyboard"
+          },
+          {
+            "id": 4,
+            "name": "USB-C Hub",
+            "category": "Accessories",
+            "price": 349.0,
+            "image": "https://placehold.co/600x400?text=USB-C+Hub",
+            "description": "Multiport USB-C adapter"
+          },
+          {
+            "id": 5,
+            "name": "27-inch Monitor",
+            "category": "Electronics",
+            "price": 2299.0,
+            "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+            "description": "Full HD display"
+          },
+          {
+            "id": 6,
+            "name": "Laptop Backpack",
+            "category": "Accessories",
+            "price": 399.0,
+            "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+            "description": "Protective laptop backpack"
+          },
+          {
+            "id": 7,
+            "name": "HP EliteBook 840",
+            "category": "Electronics",
+            "price": 8200.0,
+            "image": "https://placehold.co/600x400?text=HP+EliteBook",
+            "description": "Business laptop with 16GB RAM"
+          }
+        ],
+        "content_type": "application/json",
+        "allow_origin": "http://localhost:5174"
+      },
+      "equal_except_timestamp": true
+    },
+    {
+      "name": "old_address_503",
+      "status": 503,
+      "json": {
+        "detail": "Service catalog is unreachable"
+      },
+      "content_type": "application/json",
+      "allow_origin": null
+    },
+    {
+      "name": "register_relocated",
+      "status": 200,
+      "json": {
+        "message": "Service registered successfully",
+        "name": "catalog-service",
+        "address": "http://127.0.0.1:9192"
+      },
+      "content_type": "application/json",
+      "allow_origin": null
+    },
+    {
+      "name": "registry_relocated",
+      "status": 200,
+      "json": {
+        "services": {
+          "catalog-service": "http://127.0.0.1:9192"
+        }
+      },
+      "content_type": "application/json",
+      "allow_origin": null
+    },
+    {
+      "name": "relocated_products",
+      "status": 200,
+      "json": [
+        {
+          "id": 1,
+          "name": "ThinkPad Laptop",
+          "category": "Electronics",
+          "price": 8499.0,
+          "image": "https://placehold.co/600x400?text=ThinkPad+Laptop",
+          "description": "Business laptop"
+        },
+        {
+          "id": 2,
+          "name": "Wireless Mouse",
+          "category": "Accessories",
+          "price": 199.0,
+          "image": "https://placehold.co/600x400?text=Wireless+Mouse",
+          "description": "Wireless optical mouse"
+        },
+        {
+          "id": 3,
+          "name": "Mechanical Keyboard",
+          "category": "Accessories",
+          "price": 599.0,
+          "image": "https://placehold.co/600x400?text=Mechanical+Keyboard",
+          "description": "Mechanical keyboard"
+        },
+        {
+          "id": 4,
+          "name": "USB-C Hub",
+          "category": "Accessories",
+          "price": 349.0,
+          "image": "https://placehold.co/600x400?text=USB-C+Hub",
+          "description": "Multiport USB-C adapter"
+        },
+        {
+          "id": 5,
+          "name": "27-inch Monitor",
+          "category": "Electronics",
+          "price": 2299.0,
+          "image": "https://placehold.co/600x400?text=27-inch+Monitor",
+          "description": "Full HD display"
+        },
+        {
+          "id": 6,
+          "name": "Laptop Backpack",
+          "category": "Accessories",
+          "price": 399.0,
+          "image": "https://placehold.co/600x400?text=Laptop+Backpack",
+          "description": "Protective laptop backpack"
+        },
+        {
+          "id": 7,
+          "name": "HP EliteBook 840",
+          "category": "Electronics",
+          "price": 8200.0,
+          "image": "https://placehold.co/600x400?text=HP+EliteBook",
+          "description": "Business laptop with 16GB RAM"
+        }
+      ],
+      "content_type": "application/json",
+      "allow_origin": null
+    }
+  ],
+  "gateway_pid": 28260,
+  "product_count": 7,
+  "gateway_unchanged_pid": true,
+  "temporary_db_unchanged": true,
+  "status": "PASS",
+  "owned_processes_stopped": true
+}

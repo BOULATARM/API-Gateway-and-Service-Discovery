@@ -1,0 +1,15 @@
+{
+  "sha256": "1b8d5cce3838950409d115b49dd6e070a0a970e72acf4df9f1ec0d878fe8a5a4",
+  "size": 62740243,
+  "manifest": "Manifest-Version: 1.0\r\nCreated-By: Maven JAR Plugin 3.5.1\r\nJava-Version: 17\r\nBuild-Jdk-Spec: 17\r\nImplementation-Title: catalog-service\r\nImplementation-Version: 0.0.1-SNAPSHOT\r\nMain-Class: org.springframework.boot.loader.launch.JarLauncher\r\nStart-Class: com.msoa.catalog.CatalogServiceApplication\r\nSpring-Boot-Version: 4.1.2\r\nSpring-Boot-Classes: BOOT-INF/classes/\r\nSpring-Boot-Lib: BOOT-INF/lib/\r\nSpring-Boot-Classpath-Index: BOOT-INF/classpath.idx\r\nSpring-Boot-Layers-Index: BOOT-INF/layers.idx\r\n\r\n",
+  "event_classes": [
+    "BOOT-INF/classes/com/msoa/catalog/config/CatalogEventsConfig.class",
+    "BOOT-INF/classes/com/msoa/catalog/event/KafkaProductEventPublisher.class",
+    "BOOT-INF/classes/com/msoa/catalog/event/ProductEvent.class",
+    "BOOT-INF/classes/com/msoa/catalog/event/ProductEventListener.class"
+  ],
+  "kafka_libraries": [
+    "BOOT-INF/lib/kafka-clients-4.2.2.jar",
+    "BOOT-INF/lib/spring-kafka-4.1.2.jar"
+  ]
+}

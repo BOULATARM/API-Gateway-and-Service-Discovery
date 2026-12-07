@@ -1,0 +1,12 @@
+{
+  "historical_topic": "catalog-events",
+  "latest_before_tests": 8,
+  "latest_after_tests": 8,
+  "earliest_after_tests": 8,
+  "retained_offset_interval_empty": true,
+  "test_topic": "catalog-producer-it-2cdf4894-86a9-4f28-9fa0-406cc39ebc23",
+  "test_topic_retention_ms": 3600000,
+  "historical_consumer_groups_reset": false,
+  "topic_deletion_commands": false,
+  "note": "No earliest-offset measurement before broker start: time and cause of historical retention cleanup not established."
+}
