@@ -104,9 +104,93 @@ services:
                     print("Retry:", service["name"], exc)
                     time.sleep(2)
 
+  # LAB 6 Catalog contribution: preserve the existing team services above.
+  kafka:
+    image: apache/kafka:4.4.0
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: "168"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes:
+      - catalog_kafka_data:/var/lib/kafka/data
+    networks:
+      - dsbd-network
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  catalog-topic-init:
+    image: apache/kafka:4.4.0
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic catalog-events --partitions 1 --replication-factor 1 --config retention.ms=604800000
+    depends_on:
+      kafka:
+        condition: service_healthy
+    networks:
+      - dsbd-network
+    restart: "no"
+
+  catalog-service:
+    image: hamroudi/catalog-service:1.0.0
+    environment:
+      MSOA_JWT_SECRET: ${MSOA_JWT_SECRET:?Catalog Base64 HS256 secret required}
+      CATALOG_BIND_ADDRESS: 0.0.0.0
+      CATALOG_PORT: "8082"
+      CATALOG_DATABASE_URL: jdbc:sqlite:/app/data/catalog.db
+      CATALOG_INIT_DEMO: ${CATALOG_INIT_DEMO:-true}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      CATALOG_EVENTS_TOPIC: catalog-events
+    volumes:
+      - catalog_data:/app/data
+    networks:
+      - dsbd-network
+    depends_on:
+      kafka:
+        condition: service_healthy
+      catalog-topic-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  catalog-registration:
+    image: hamroudi/catalog-service:1.0.0
+    entrypoint: ["/bin/sh", "/app/docker/register-catalog.sh"]
+    command: []
+    environment:
+      CATALOG_GATEWAY_URL: http://gateway:8080
+      CATALOG_SERVICE_URL: http://catalog-service:8082
+    healthcheck:
+      disable: true
+    depends_on:
+      catalog-service:
+        condition: service_healthy
+    networks:
+      - dsbd-network
+    restart: unless-stopped
+
 networks:
   dsbd-network:
     driver: bridge
 
 volumes:
   rabbitmq_data:
+  catalog_data:
+  catalog_kafka_data:

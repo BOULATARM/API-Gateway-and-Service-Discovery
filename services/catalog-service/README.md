@@ -225,3 +225,11 @@ commandes, tests réels, relocalisation, limites et preuves. Les commandes LAB 4
 qui utilisent `kafka/compose.yaml` concernent le dépôt individuel ; ce compose,
 Analytics et React ne sont pas importés ici. Utiliser le broker déjà provisionné
 sur localhost:9092, sans recréer son historique.
+
+## LAB 6 — Image Docker publiée
+
+Image hamroudi/catalog-service:1.0.0 publiée et validée :57 tests Maven,40 contrôles
+HTTP, Kafka et persistance sur ressources isolées. Voir [DOCKER](docs/DOCKER.md)
+pour le build, les volumes, la configuration externalisée et le blocage Gateway.
+Le registre Gateway actuel refuse encore catalog-service400 ; aucun succès de
+routage collectif ou de pull chez un coéquipier n’est revendiqué.
