@@ -10,7 +10,11 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "orders.db")
+# Emplacement de la base : variable ORDER_DB (utile dans Docker), sinon orders.db a cote du code
+DB_PATH = os.getenv(
+    "ORDER_DB",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "orders.db"),
+)
 
 # STANDALONE=1 : le service marche seul (prix = 0, pas d'appel aux autres services)
 # STANDALONE=0 : appelle Catalog, Inventory et Shipping
@@ -36,6 +40,19 @@ def get_db():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
+
+
+def init_db_if_missing():
+    """Cree la base a partir de schema.sql et seed.sql si le fichier n'existe pas."""
+    if os.path.exists(DB_PATH):
+        return
+    folder = os.path.dirname(os.path.abspath(__file__))
+    conn = sqlite3.connect(DB_PATH)
+    for name in ("schema.sql", "seed.sql"):
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            conn.executescript(f.read())
+    conn.commit()
+    conn.close()
 
 
 def error(message, status):
@@ -280,4 +297,9 @@ def cancel_order(order_id):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "8084")), debug=True)
+    init_db_if_missing()
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "8084")),
+        debug=os.getenv("FLASK_DEBUG", "1") == "1",
+    )
