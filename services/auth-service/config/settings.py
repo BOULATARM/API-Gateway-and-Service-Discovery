@@ -1,4 +1,4 @@
-
+﻿
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -20,10 +20,7 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 # Local development only
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "auth-service"]
 
 # ======================================
 # INSTALLED APPLICATIONS
@@ -155,3 +152,7 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_URLS_REGEX = r"^/api/"
+
+
+
+
