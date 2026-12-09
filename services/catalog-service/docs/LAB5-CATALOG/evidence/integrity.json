@@ -1,0 +1,293 @@
+{
+  "collective_files": [
+    {
+      "path": ".gitignore",
+      "before": "d6c8fc11dbc13a73dd2abbf328d20284953c729e3a2bca3e6810c176992248b6",
+      "after": "d6c8fc11dbc13a73dd2abbf328d20284953c729e3a2bca3e6810c176992248b6",
+      "unchanged": true
+    },
+    {
+      "path": "README.md",
+      "before": "6aec6a5856e8d00b4e82be9be23e0b86389d659043dd6ad96c4d20b4379e3bc6",
+      "after": "6aec6a5856e8d00b4e82be9be23e0b86389d659043dd6ad96c4d20b4379e3bc6",
+      "unchanged": true
+    },
+    {
+      "path": "api-gateway/discovery.py",
+      "before": "354c49346d84debd5779c7c3ac3c718eeb687ba02a9520dccdcecafa6540eeaf",
+      "after": "354c49346d84debd5779c7c3ac3c718eeb687ba02a9520dccdcecafa6540eeaf",
+      "unchanged": true
+    },
+    {
+      "path": "api-gateway/main.py",
+      "before": "d3b29592e5c3c3f5c678d1ba7f171e50e7793920aa8c4324068d4513f535e8dc",
+      "after": "d3b29592e5c3c3f5c678d1ba7f171e50e7793920aa8c4324068d4513f535e8dc",
+      "unchanged": true
+    },
+    {
+      "path": "api-gateway/proxy.py",
+      "before": "68da2f871ff13361f6e5b7dadb4ad41430f8e3d4deb16ddb9cdd0a7cce6ffb91",
+      "after": "68da2f871ff13361f6e5b7dadb4ad41430f8e3d4deb16ddb9cdd0a7cce6ffb91",
+      "unchanged": true
+    },
+    {
+      "path": "api-gateway/registry.py",
+      "before": "ad1a3dc985ae48d093e129d42d3ee3399f785ccc8047046bac4b93b6efbb089f",
+      "after": "ad1a3dc985ae48d093e129d42d3ee3399f785ccc8047046bac4b93b6efbb089f",
+      "unchanged": true
+    },
+    {
+      "path": "api-gateway/requirements.txt",
+      "before": "65513fdfcf6d97755a03508638166b9d2b1fb13819fb0e236916f5d2566aae32",
+      "after": "65513fdfcf6d97755a03508638166b9d2b1fb13819fb0e236916f5d2566aae32",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/.env.example",
+      "before": "59f6eb01b3c49f7314aed86bd4410ca857f244571775b2f54e97a65306cd4460",
+      "after": "59f6eb01b3c49f7314aed86bd4410ca857f244571775b2f54e97a65306cd4460",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/manage.py",
+      "before": "b30eeb4890cb6f315cc238313808f636db29e9906b61cc6f6051567156a0097b",
+      "after": "b30eeb4890cb6f315cc238313808f636db29e9906b61cc6f6051567156a0097b",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/requirements.txt",
+      "before": "1c074032d7d999ec8e321a18db7f6269ce16f55f8074e89e73184492fe9e080a",
+      "after": "1c074032d7d999ec8e321a18db7f6269ce16f55f8074e89e73184492fe9e080a",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/config/asgi.py",
+      "before": "0c12278ddb5f3c2caad33235b9ef83796c68377e26e7d60fb0c7b17217bfbb9b",
+      "after": "0c12278ddb5f3c2caad33235b9ef83796c68377e26e7d60fb0c7b17217bfbb9b",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/config/settings.py",
+      "before": "8bab9aa30ba874e275c9461a5da0bb3f711850138faae95966106e506e249ef1",
+      "after": "8bab9aa30ba874e275c9461a5da0bb3f711850138faae95966106e506e249ef1",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/config/urls.py",
+      "before": "7c927db848bbe671e8d13f6db270a7e80c0b6087a1fac4b303bc112d4bf04ff2",
+      "after": "7c927db848bbe671e8d13f6db270a7e80c0b6087a1fac4b303bc112d4bf04ff2",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/config/wsgi.py",
+      "before": "42acf666fd373bd137b0c51bfa95498501a08547f9aaedc56e2bf281d32bb86f",
+      "after": "42acf666fd373bd137b0c51bfa95498501a08547f9aaedc56e2bf281d32bb86f",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/config/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/admin.py",
+      "before": "a7ac68a753eeb831b6530bf71bf6917e577139f0734d17cc6a8666391564ab25",
+      "after": "a7ac68a753eeb831b6530bf71bf6917e577139f0734d17cc6a8666391564ab25",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/apps.py",
+      "before": "c7d2701ca19f0e13c458fc56480ddbab050b7d8e76d7209621abd3070f87c0c1",
+      "after": "c7d2701ca19f0e13c458fc56480ddbab050b7d8e76d7209621abd3070f87c0c1",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/authentication.py",
+      "before": "2b7afec99540459f8df208488eb713c277c0746a5ec5b757d242ddf741303199",
+      "after": "2b7afec99540459f8df208488eb713c277c0746a5ec5b757d242ddf741303199",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/models.py",
+      "before": "6f52e0be2ca775d3a1745474f50a8ffdbbc212ccbe50a1d109dcbd31315c98df",
+      "after": "6f52e0be2ca775d3a1745474f50a8ffdbbc212ccbe50a1d109dcbd31315c98df",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/serializers.py",
+      "before": "7737389d483cc7b6c7d0f99491f748e770d4c2022577fdce60cc8fe7ae225008",
+      "after": "7737389d483cc7b6c7d0f99491f748e770d4c2022577fdce60cc8fe7ae225008",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/tests.py",
+      "before": "dae0da7efdcdb3a7fb572d5e914b60631099122d4a4727ac6434c016161c5fe1",
+      "after": "dae0da7efdcdb3a7fb572d5e914b60631099122d4a4727ac6434c016161c5fe1",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/urls.py",
+      "before": "dda9871ab7ad2231f0ed6454befc29d621257899a8ecd7762b118cdec7b76443",
+      "after": "dda9871ab7ad2231f0ed6454befc29d621257899a8ecd7762b118cdec7b76443",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/views.py",
+      "before": "6e085cd83a319e5810b96a5ba44c8e8b883431c0bd18764ae9063d1de7e91095",
+      "after": "6e085cd83a319e5810b96a5ba44c8e8b883431c0bd18764ae9063d1de7e91095",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/migrations/0001_initial.py",
+      "before": "a57b5ffe91cdbcc87dab0dc84475ac45699765e159f2fd9f86b8033ec2d55155",
+      "after": "a57b5ffe91cdbcc87dab0dc84475ac45699765e159f2fd9f86b8033ec2d55155",
+      "unchanged": true
+    },
+    {
+      "path": "services/auth-service/users/migrations/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/.env.example",
+      "before": "de00aa05f645d6b12c92cb8fa9a9e1d03abb8e92012eba0d4c35acc5f71fc532",
+      "after": "de00aa05f645d6b12c92cb8fa9a9e1d03abb8e92012eba0d4c35acc5f71fc532",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/manage.py",
+      "before": "b30eeb4890cb6f315cc238313808f636db29e9906b61cc6f6051567156a0097b",
+      "after": "b30eeb4890cb6f315cc238313808f636db29e9906b61cc6f6051567156a0097b",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/requirements.txt",
+      "before": "2867ec184c4ae7ed031bbdb956c6619c4c74089a8d3dc99ff39aa4e4a5f6379c",
+      "after": "2867ec184c4ae7ed031bbdb956c6619c4c74089a8d3dc99ff39aa4e4a5f6379c",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/config/asgi.py",
+      "before": "0c12278ddb5f3c2caad33235b9ef83796c68377e26e7d60fb0c7b17217bfbb9b",
+      "after": "0c12278ddb5f3c2caad33235b9ef83796c68377e26e7d60fb0c7b17217bfbb9b",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/config/settings.py",
+      "before": "567a2f263cca71cb3d71df7353b8259b56176a8389fa6d3cda79be6dc3eb6cf2",
+      "after": "567a2f263cca71cb3d71df7353b8259b56176a8389fa6d3cda79be6dc3eb6cf2",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/config/urls.py",
+      "before": "83466b6c849722096c9b8050279ecfc3287cd417c3539c89cc07e45d55196c46",
+      "after": "83466b6c849722096c9b8050279ecfc3287cd417c3539c89cc07e45d55196c46",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/config/wsgi.py",
+      "before": "42acf666fd373bd137b0c51bfa95498501a08547f9aaedc56e2bf281d32bb86f",
+      "after": "42acf666fd373bd137b0c51bfa95498501a08547f9aaedc56e2bf281d32bb86f",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/config/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/admin.py",
+      "before": "a7ac68a753eeb831b6530bf71bf6917e577139f0734d17cc6a8666391564ab25",
+      "after": "a7ac68a753eeb831b6530bf71bf6917e577139f0734d17cc6a8666391564ab25",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/apps.py",
+      "before": "63a110cedf5f9ffff87622bd465097d7e6cbce9205c43eeec6bc0a3688cacd88",
+      "after": "63a110cedf5f9ffff87622bd465097d7e6cbce9205c43eeec6bc0a3688cacd88",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/models.py",
+      "before": "7171eb5dd65634d495cf0f177cc2e0a6d882f1b5fa0e0c772585b6116f8c217e",
+      "after": "7171eb5dd65634d495cf0f177cc2e0a6d882f1b5fa0e0c772585b6116f8c217e",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/serializers.py",
+      "before": "79cc3ab90601232f94f456c734d558de895993ea6c0791a063ed647873eff163",
+      "after": "79cc3ab90601232f94f456c734d558de895993ea6c0791a063ed647873eff163",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/tests.py",
+      "before": "dae0da7efdcdb3a7fb572d5e914b60631099122d4a4727ac6434c016161c5fe1",
+      "after": "dae0da7efdcdb3a7fb572d5e914b60631099122d4a4727ac6434c016161c5fe1",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/urls.py",
+      "before": "90d49f1857b809f3f01e3a6f6529102d279dddb9bf81f832a4bad22d07cb16ac",
+      "after": "90d49f1857b809f3f01e3a6f6529102d279dddb9bf81f832a4bad22d07cb16ac",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/views.py",
+      "before": "7280812456aaaf9f1c5a3614480319e289136263ebdd5169d73d571a7729de28",
+      "after": "7280812456aaaf9f1c5a3614480319e289136263ebdd5169d73d571a7729de28",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/management/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/management/commands/consume_payments.py",
+      "before": "5a1e763d30ee10ca1d7e19334a52404743effaecf15f66bb6e28e2bbfb877dc8",
+      "after": "5a1e763d30ee10ca1d7e19334a52404743effaecf15f66bb6e28e2bbfb877dc8",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/management/commands/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/migrations/0001_initial.py",
+      "before": "73272a8ca18429778ddf996275d2a36abb33698af9fcfcea70745119ccd5f7a3",
+      "after": "73272a8ca18429778ddf996275d2a36abb33698af9fcfcea70745119ccd5f7a3",
+      "unchanged": true
+    },
+    {
+      "path": "services/shipping-service/shipments/migrations/__init__.py",
+      "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    }
+  ],
+  "all_collective_files_unchanged": true,
+  "original_catalog_files_checked": 42,
+  "original_catalog_changed": [],
+  "imported_file_changes_after_copy": [
+    "README.md"
+  ],
+  "note": "Only imported README extended; Java, tests, properties, wrappers and demo match source bytes."
+}

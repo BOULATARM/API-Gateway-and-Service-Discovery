@@ -1,0 +1,39 @@
+INFO:     Started server process [768]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8088 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55369 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55379 - "GET /catalog/products HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:55384 - "POST /registry/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55385 - "GET /registry/services HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55387 - "GET /catalog/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55390 - "GET /catalog/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55393 - "GET /catalog/products?search=Laptop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55396 - "GET /catalog/products?search=Business HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "GET /catalog/products?category=Electronics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "GET /catalog/products?minPrice=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55405 - "GET /catalog/products?maxPrice=9000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55409 - "GET /catalog/products?minPrice=100&maxPrice=9000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "GET /catalog/products?sort=name&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55416 - "GET /catalog/products?sort=name&direction=desc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55419 - "GET /catalog/products?sort=price&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55422 - "GET /catalog/products?sort=price&direction=desc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55425 - "GET /catalog/products?search=Laptop&category=Electronics&minPrice=0&maxPrice=999999&sort=price&direction=desc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55428 - "GET /catalog/products?search=lab5_no_such_product_943 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55431 - "GET /catalog/products?search=%25_%21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55434 - "GET /catalog/products?minPrice=-1 HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55437 - "GET /catalog/products?minPrice=9&maxPrice=2 HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55440 - "GET /catalog/products?sort=id HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55443 - "GET /catalog/products?direction=sideways HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55446 - "GET /catalog/products?minPrice=nope HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55449 - "GET /catalog/products/999999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55452 - "GET /catalog/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55455 - "GET /catalog/products HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:55458 - "POST /catalog/products HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:55461 - "POST /catalog/products HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55464 - "GET /catalog/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55467 - "GET /catalog/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55470 - "GET /catalog/products HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:55479 - "POST /registry/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55480 - "GET /registry/services HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55481 - "GET /catalog/products HTTP/1.1" 200 OK
