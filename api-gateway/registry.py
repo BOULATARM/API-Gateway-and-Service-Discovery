@@ -1,4 +1,4 @@
-
+﻿
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from urllib.parse import urlparse
@@ -27,7 +27,7 @@ def register_service(service: ServiceRegistration):
         )
 
     # Protection pour les tests locaux du LAB
-    if parsed.hostname not in ("localhost", "127.0.0.1"):
+    if parsed.hostname not in ("localhost", "127.0.0.1", "auth-service", "shipping-service"):
         raise HTTPException(
             status_code=400,
             detail="Seuls les services locaux sont autorises pour ce LAB"
@@ -45,3 +45,4 @@ def register_service(service: ServiceRegistration):
 @router.get("/services")
 def list_services():
     return {"services": services}
+

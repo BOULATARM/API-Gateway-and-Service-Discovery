@@ -89,8 +89,8 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
 
         credentials = pika.PlainCredentials(
-            os.getenv("RABBITMQ_USER", "admin"),
-            os.getenv("RABBITMQ_PASSWORD", "admin123"),
+            os.environ["RABBITMQ_USER"],
+            os.environ["RABBITMQ_PASSWORD"],
         )
 
         params = pika.ConnectionParameters(
