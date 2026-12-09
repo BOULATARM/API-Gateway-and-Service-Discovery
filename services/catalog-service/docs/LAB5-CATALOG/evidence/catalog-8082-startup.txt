@@ -1,0 +1,26 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-03T23:01:45.784+01:00  INFO 24844 --- [catalog-service] [           main] c.m.catalog.CatalogServiceApplication    : Starting CatalogServiceApplication v0.0.1-SNAPSHOT using Java 17.0.17 with PID 24844 (<collective-repository>\services\catalog-service\target\catalog-service-0.0.1-SNAPSHOT.jar started by ayoub in <collective-repository>\services\catalog-service)
+2026-12-03T23:01:45.792+01:00  INFO 24844 --- [catalog-service] [           main] c.m.catalog.CatalogServiceApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T23:01:47.741+01:00  INFO 24844 --- [catalog-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-12-03T23:01:47.761+01:00  INFO 24844 --- [catalog-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T23:01:47.761+01:00  INFO 24844 --- [catalog-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03T23:01:47.801+01:00  INFO 24844 --- [catalog-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1904 ms
+2026-12-03T23:01:48.909+01:00  INFO 24844 --- [catalog-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-12-03T23:01:48.936+01:00  INFO 24844 --- [catalog-service] [           main] c.m.catalog.CatalogServiceApplication    : Started CatalogServiceApplication in 3.756 seconds (process running for 4.355)
+2026-12-03T23:01:48.992+01:00  INFO 24844 --- [catalog-service] [0.1-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T23:01:48.993+01:00  INFO 24844 --- [catalog-service] [0.1-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T23:01:48.995+01:00  INFO 24844 --- [catalog-service] [0.1-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-03T23:01:49.078+01:00  INFO 24844 --- [catalog-service] [0.1-8082-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T23:01:49.302+01:00  INFO 24844 --- [catalog-service] [0.1-8082-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.sqlite.jdbc4.JDBC4Connection@4dbf35f9
+2026-12-03T23:01:49.305+01:00  INFO 24844 --- [catalog-service] [0.1-8082-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T23:01:53.891+01:00  WARN 24844 --- [catalog-service] [0.1-8082-exec-5] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'minPrice': Failed to convert value of type 'java.lang.String' to required type 'java.math.BigDecimal'; Character n is neither a decimal digit number, decimal point, nor "e" notation exponential mark.]
+2026-12-03T23:01:54.147+01:00  WARN 24844 --- [catalog-service] [0.1-8082-exec-6] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'minPrice': Failed to convert value of type 'java.lang.String' to required type 'java.math.BigDecimal'; Character n is neither a decimal digit number, decimal point, nor "e" notation exponential mark.]

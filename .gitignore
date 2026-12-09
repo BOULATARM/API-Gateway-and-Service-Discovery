@@ -9,3 +9,10 @@ __pycache__/
 .pytest_cache/
 .vscode/
 .idea/
+
+docker-backups/
+
+runtime-data/
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm

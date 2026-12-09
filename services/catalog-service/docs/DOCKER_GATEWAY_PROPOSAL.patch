@@ -1,0 +1,5 @@
+--- a/api-gateway/registry.py
++++ b/api-gateway/registry.py
+@@ -30 +30 @@
+-    if parsed.hostname not in ("localhost", "127.0.0.1", "auth-service", "shipping-service"):
++    if parsed.hostname not in ("localhost", "127.0.0.1", "auth-service", "shipping-service", "catalog-service"):

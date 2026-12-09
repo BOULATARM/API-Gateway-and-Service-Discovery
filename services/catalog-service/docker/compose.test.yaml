@@ -1,0 +1,16 @@
+# TEST OVERLAY ONLY: compose.yaml at repository root remains the sole collective Compose.
+# Use a unique -p project name; never use this overlay against shared production volumes.
+services:
+  gateway:
+    ports: !override
+      - "127.0.0.1:18190:8080"
+  catalog-service:
+    ports:
+      - "127.0.0.1:18082:8082"
+  kafka:
+    ports:
+      - "127.0.0.1:19100:19100"
+    environment:
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:19100,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:19100
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
