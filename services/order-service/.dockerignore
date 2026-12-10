@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git
+.gitignore
+orders.db
+view_db.py
+init_db.py
+test_grpc.py
+README.md
+API_CONTRACT.md
