@@ -27,7 +27,7 @@ def register_service(service: ServiceRegistration):
         )
 
     # Protection pour les tests locaux du LAB
-    if parsed.hostname not in ("localhost", "127.0.0.1", "auth-service", "shipping-service"):
+    if parsed.hostname not in ("localhost", "127.0.0.1", "auth-service", "shipping-service", "orders-service", "catalog-service","inventory-service", "payments-service"):
         raise HTTPException(
             status_code=400,
             detail="Seuls les services locaux sont autorises pour ce LAB"

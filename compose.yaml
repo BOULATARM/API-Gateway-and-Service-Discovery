@@ -186,6 +186,52 @@ services:
       - dsbd-network
     restart: unless-stopped
 
+  # LAB 6 Orders contribution
+  orders-service:
+    image: rachidaaitsiali/orders-service:1.0
+    environment:
+      STANDALONE: "1"
+    volumes:
+      - orders_data:/data
+    networks:
+      - dsbd-network
+    restart: unless-stopped
+
+  orders-registration:
+    image: python:3.12-slim
+    depends_on:
+      - gateway
+      - orders-service
+    networks:
+      - dsbd-network
+    restart: "no"
+    command:
+      - python
+      - -c
+      - |
+        import json
+        import time
+        import urllib.request
+
+        service = {"name": "orders-service", "address": "http://orders-service:8084"}
+
+        for attempt in range(30):
+            try:
+                request = urllib.request.Request(
+                    "http://gateway:8080/registry/register",
+                    data=json.dumps(service).encode(),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(request, timeout=5) as response:
+                    print(response.status, service["name"])
+                break
+            except Exception as exc:
+                if attempt == 29:
+                    raise
+                print("Retry:", service["name"], exc)
+                time.sleep(2)
+
 networks:
   dsbd-network:
     driver: bridge
@@ -194,3 +240,4 @@ volumes:
   rabbitmq_data:
   catalog_data:
   catalog_kafka_data:
+  orders_data:
