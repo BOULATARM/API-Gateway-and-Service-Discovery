@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipping-service
+spec:
+  type: ClusterIP
+
+  selector:
+    app: shipping
+
+  ports:
+    - name: http
+      port: 9192
+      targetPort: 9192
+      protocol: TCP

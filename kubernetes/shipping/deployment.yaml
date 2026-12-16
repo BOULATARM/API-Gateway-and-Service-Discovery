@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping-deployment
+  labels:
+    app: shipping
+spec:
+  replicas: 3
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+
+  selector:
+    matchLabels:
+      app: shipping
+
+  template:
+    metadata:
+      labels:
+        app: shipping
+
+    spec:
+      containers:
+        - name: shipping
+          image: mouadboulatar/dsbd-shipping:v4
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 9192
+
+          env:
+            - name: DJANGO_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: shipping-secret
+                  key: DJANGO_SECRET_KEY
+
+          command:
+            - /bin/sh
+            - -c
+
+          args:
+            - |
+              python manage.py migrate --noinput &&
+              exec python manage.py runserver 0.0.0.0:9192 --noreload
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "384Mi"
