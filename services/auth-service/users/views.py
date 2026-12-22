@@ -4,7 +4,7 @@ import jwt
 from datetime import datetime, timedelta, timezone
 
 from django.conf import settings
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.contrib.auth.hashers import check_password
 
 from rest_framework.views import APIView
@@ -34,9 +34,20 @@ class RegisterView(APIView):
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        with transaction.atomic():
-            user = serializer.save()
-            publish_user_created(user)
+        try:
+            with transaction.atomic():
+                user = serializer.save()
+                publish_user_created(user)
+        except IntegrityError:
+            email = serializer.validated_data["email"]
+
+            if User.objects.filter(email__iexact=email).exists():
+                return Response(
+                    {"email": ["Cet email existe déjà."]},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+
+            raise
 
         return Response(
             {
@@ -77,6 +88,7 @@ class LoginView(APIView):
 
         payload = {
             "sub": str(user.id),
+            "role": user.role,
             "iat": now,
             "exp": now + timedelta(hours=1)
         }

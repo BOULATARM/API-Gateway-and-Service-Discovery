@@ -140,3 +140,162 @@ class AuthKafkaTests(TestCase):
 
         self.assertEqual(user.role, original_role)
         publish.assert_not_called()
+
+
+class AuthJWTIntegrationTests(TestCase):
+
+    def setUp(self):
+        from django.contrib.auth.hashers import make_password
+
+        self.client = APIClient()
+        self.password = "Lab8SecurePassword2026!"
+
+        self.user = User.objects.create(
+            name="JWT Integration User",
+            email="jwt-integration@example.com",
+            password_hash=make_password(self.password),
+            role="CUSTOMER"
+        )
+
+    def login(self):
+        response = self.client.post(
+            "/api/auth/login/",
+            {
+                "email": self.user.email,
+                "password": self.password
+            },
+            format="json"
+        )
+
+        self.assertEqual(response.status_code, 200)
+        return response.data["access_token"]
+
+    def decode_token(self, token):
+        import jwt
+        from django.conf import settings
+
+        return jwt.decode(
+            token,
+            settings.SECRET_KEY,
+            algorithms=["HS256"],
+            options={
+                "require": ["sub", "role", "iat", "exp"]
+            }
+        )
+
+    def test_customer_token_contains_role(self):
+        token = self.login()
+        payload = self.decode_token(token)
+
+        self.assertEqual(payload["sub"], str(self.user.id))
+        self.assertEqual(payload["role"], "CUSTOMER")
+
+    def test_admin_token_contains_role(self):
+        self.user.role = "ADMIN"
+        self.user.save(update_fields=["role"])
+
+        token = self.login()
+        payload = self.decode_token(token)
+
+        self.assertEqual(payload["role"], "ADMIN")
+
+    def test_catalog_base64_key_compatibility(self):
+        import base64
+        import jwt
+        from django.conf import settings
+
+        token = self.login()
+
+        catalog_secret = base64.b64encode(
+            settings.SECRET_KEY.encode("utf-8")
+        ).decode("ascii")
+
+        catalog_key = base64.b64decode(
+            catalog_secret,
+            validate=True
+        )
+
+        self.assertGreaterEqual(len(catalog_key), 32)
+
+        payload = jwt.decode(
+            token,
+            catalog_key,
+            algorithms=["HS256"]
+        )
+
+        self.assertEqual(payload["sub"], str(self.user.id))
+        self.assertEqual(payload["role"], "CUSTOMER")
+
+    def test_profile_accepts_new_jwt(self):
+        token = self.login()
+
+        self.client.credentials(
+            HTTP_AUTHORIZATION="Bearer " + token
+        )
+
+        response = self.client.get("/api/auth/me/")
+
+        self.assertEqual(response.status_code, 200)
+
+
+class AuthRegistrationConflictTests(TestCase):
+
+    def setUp(self):
+        self.client = APIClient()
+
+        self.payload = {
+            "name": "Concurrent User",
+            "email": "concurrent@example.com",
+            "password": "Lab8SecurePassword2026!"
+        }
+
+    @patch("users.kafka_producer.publish_event")
+    def test_duplicate_conflict_after_validation(self, publish):
+        from django.db import IntegrityError
+        from django.contrib.auth.hashers import make_password
+
+        User.objects.create(
+            name="Existing User",
+            email=self.payload["email"],
+            password_hash=make_password(self.payload["password"]),
+            role="CUSTOMER"
+        )
+
+        with patch(
+            "users.serializers.RegisterSerializer.validate_email",
+            return_value=self.payload["email"]
+        ):
+            with patch(
+                "users.serializers.RegisterSerializer.create",
+                side_effect=IntegrityError("Duplicate email")
+            ):
+                with self.captureOnCommitCallbacks(execute=True):
+                    response = self.client.post(
+                        "/api/auth/register/",
+                        self.payload,
+                        format="json"
+                    )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("email", response.data)
+        self.assertEqual(User.objects.count(), 1)
+        publish.assert_not_called()
+
+    @patch("users.kafka_producer.publish_event")
+    def test_unrelated_integrity_error_is_not_hidden(self, publish):
+        from django.db import IntegrityError
+
+        with patch(
+            "users.serializers.RegisterSerializer.create",
+            side_effect=IntegrityError("Unexpected constraint")
+        ):
+            with self.captureOnCommitCallbacks(execute=True):
+                with self.assertRaises(IntegrityError):
+                    self.client.post(
+                        "/api/auth/register/",
+                        self.payload,
+                        format="json"
+                    )
+
+        self.assertEqual(User.objects.count(), 0)
+        publish.assert_not_called()
