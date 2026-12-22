@@ -1,4 +1,4 @@
-﻿
+
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -18,8 +18,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # Local development only
-DEBUG = True
-
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() in ("true", "1", "yes")
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "auth-service"]
 
 # ======================================
@@ -167,6 +166,12 @@ CORS_ALLOWED_ORIGINS = [
 
 CORS_URLS_REGEX = r"^/api/"
 
+# KAFKA CONFIGURATION - LAB 8
 
+KAFKA_BOOTSTRAP_SERVERS = os.environ.get(
+    "KAFKA_BOOTSTRAP_SERVERS", ""
+)
 
-
+KAFKA_AUTH_TOPIC = os.environ.get(
+    "KAFKA_AUTH_TOPIC", "auth-events"
+)

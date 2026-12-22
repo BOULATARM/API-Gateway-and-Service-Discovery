@@ -21,11 +21,15 @@ spec:
     spec:
       containers:
         - name: shipping
-          image: dsbd-shipping:lab8
+          image: dsbd-shipping:lab8-final
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9192
           env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+            - name: KAFKA_SHIPPING_TOPIC
+              value: "shipping-events"
             - name: DJANGO_SECRET_KEY
               valueFrom:
                 secretKeyRef:

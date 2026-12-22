@@ -1,4 +1,4 @@
-﻿import os
+import os
 from dotenv import load_dotenv
 
 from pathlib import Path
@@ -16,8 +16,7 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 # SECURITY WARNING: keep the secret key used in production secret!
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() in ("true", "1", "yes")
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "shipping-service"]
 
 
@@ -141,3 +140,12 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
 ]
 
+# KAFKA CONFIGURATION - LAB 8
+
+KAFKA_BOOTSTRAP_SERVERS = os.environ.get(
+    "KAFKA_BOOTSTRAP_SERVERS", ""
+)
+
+KAFKA_SHIPPING_TOPIC = os.environ.get(
+    "KAFKA_SHIPPING_TOPIC", "shipping-events"
+)

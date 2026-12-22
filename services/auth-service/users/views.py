@@ -4,6 +4,7 @@ import jwt
 from datetime import datetime, timedelta, timezone
 
 from django.conf import settings
+from django.db import transaction
 from django.contrib.auth.hashers import check_password
 
 from rest_framework.views import APIView
@@ -12,6 +13,7 @@ from rest_framework import status
 from rest_framework.permissions import AllowAny
 
 from .models import User
+from .kafka_producer import publish_user_created
 from .serializers import (
     UserSerializer,
     RegisterSerializer,
@@ -32,7 +34,9 @@ class RegisterView(APIView):
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        user = serializer.save()
+        with transaction.atomic():
+            user = serializer.save()
+            publish_user_created(user)
 
         return Response(
             {

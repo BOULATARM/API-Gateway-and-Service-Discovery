@@ -21,11 +21,15 @@ spec:
     spec:
       containers:
         - name: auth
-          image: dsbd-auth:lab8
+          image: dsbd-auth:lab8-final
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8081
           env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+            - name: KAFKA_AUTH_TOPIC
+              value: "auth-events"
             - name: DJANGO_SECRET_KEY
               valueFrom:
                 secretKeyRef:

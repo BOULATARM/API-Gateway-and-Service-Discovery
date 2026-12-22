@@ -2,12 +2,17 @@ from django.shortcuts import render
 
 import uuid
 
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 
 from .models import Shipment, current_timestamp
+from .kafka_producer import (
+    shipment_snapshot,
+    publish_shipment_created,
+    publish_shipment_updated,
+)
 from .serializers import (
     ShipmentSerializer,
     ShipmentCreateSerializer,
@@ -42,16 +47,18 @@ class ShipmentListCreateView(APIView):
             )
 
         try:
-            shipment = Shipment.objects.create(
-                order_id=order_id,
-                recipient_name=address["name"],
-                address=address["address"],
-                city=address["city"],
-                tracking_number=(
-                    "MSOA-" + uuid.uuid4().hex[:12].upper()
-                ),
-                status=Shipment.Status.PREPARING
-            )
+            with transaction.atomic():
+                shipment = Shipment.objects.create(
+                    order_id=order_id,
+                    recipient_name=address["name"],
+                    address=address["address"],
+                    city=address["city"],
+                    tracking_number=(
+                        "MSOA-" + uuid.uuid4().hex[:12].upper()
+                    ),
+                    status=Shipment.Status.PREPARING
+                )
+                publish_shipment_created(shipment)
         except IntegrityError:
             return Response(
                 {"message": "Conflit de création."},
@@ -92,13 +99,14 @@ class ShipmentStatusView(APIView):
         "CANCELLED": []
     }
 
+    @transaction.atomic
     def patch(self, request, shipment_id):
         serializer = ShipmentStatusSerializer(
             data=request.data
         )
         serializer.is_valid(raise_exception=True)
 
-        shipment = Shipment.objects.filter(
+        shipment = Shipment.objects.select_for_update().filter(
             id=shipment_id
         ).first()
 
@@ -110,6 +118,12 @@ class ShipmentStatusView(APIView):
 
         new_status = serializer.validated_data["status"]
 
+        if shipment.status == Shipment.Status.CANCELLED and new_status == Shipment.Status.CANCELLED:
+            return Response(
+                ShipmentSerializer(shipment).data,
+                status=status.HTTP_200_OK
+            )
+
         if new_status not in self.TRANSITIONS.get(
             shipment.status, []
         ):
@@ -118,9 +132,13 @@ class ShipmentStatusView(APIView):
                 status=status.HTTP_409_CONFLICT
             )
 
+        before = shipment_snapshot(shipment)
+
         shipment.status = new_status
         shipment.updated_at = current_timestamp()
         shipment.save(update_fields=["status", "updated_at"])
+
+        publish_shipment_updated(shipment, before)
 
         return Response(
             ShipmentSerializer(shipment).data
