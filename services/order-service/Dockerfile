@@ -18,15 +18,13 @@ COPY . .
 
 # La base de donnees sera rangee dans /data : ce dossier pourra etre branche
 # sur un volume pour que les commandes survivent a la suppression du conteneur.
-ENV ORDER_DB=/data/orders.db
+
 
 # On coupe le mode debug de Flask : il est reserve au developpement et dangereux
 # pour un service accessible par le reseau.
 ENV FLASK_DEBUG=0
 
 # On cree le dossier de la base pour que le service puisse y ecrire.
-RUN mkdir -p /data
-
 # Le service ecoute sur le port 8084. Il ecoute sur 0.0.0.0 (voir app.py) pour
 # accepter les connexions venant de l'exterieur de la boite : avec 127.0.0.1 il ne
 # serait joignable que de l'interieur. EXPOSE documente seulement le port : pour y

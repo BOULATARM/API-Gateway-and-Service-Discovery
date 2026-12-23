@@ -1,20 +1,25 @@
 import os
-import sqlite3
+import threading
 import uuid
 from datetime import datetime, timezone
 
+import psycopg2
+import psycopg2.extras
 import requests
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from psycopg2.pool import ThreadedConnectionPool
 
 app = Flask(__name__)
 CORS(app)
 
-# Emplacement de la base : variable ORDER_DB (utile dans Docker), sinon orders.db a cote du code
-DB_PATH = os.getenv(
-    "ORDER_DB",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "orders.db"),
+# Lab 8 : la base SQLite est remplacee par PostgreSQL.
+# URL de connexion : variable DATABASE_URL (utile dans Docker / Kubernetes).
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql://orders:orders_lab8_pwd@127.0.0.1:5432/ordersdb",
 )
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 # STANDALONE=1 : le service marche seul (prix = 0, pas d'appel aux autres services)
 # STANDALONE=0 : appelle Catalog, Inventory et Shipping
@@ -34,37 +39,115 @@ TRANSITIONS = {
     "CANCELLED": [],
 }
 
+# ---- Acces a PostgreSQL : un pool de connexions reutilisables ----
+_pool = None
+POOL_SIZE = 10
+# Les requetes en trop attendent une connexion libre (au lieu d'echouer "pool exhausted")
+_slots = threading.BoundedSemaphore(POOL_SIZE)
+
+
+def get_pool():
+    global _pool
+    if _pool is None:
+        _pool = ThreadedConnectionPool(1, POOL_SIZE, DATABASE_URL)
+    return _pool
+
+
+class Db:
+    """Connexion prise dans le pool. `with db:` = une transaction (commit ou rollback)."""
+
+    def __init__(self):
+        if not _slots.acquire(timeout=10):
+            raise psycopg2.OperationalError("connection pool timeout")
+        try:
+            self._connect()
+        except BaseException:
+            _slots.release()
+            raise
+
+    def _connect(self):
+        pool = get_pool()
+        # Apres un redemarrage de PostgreSQL, le pool peut contenir des connexions mortes :
+        # on les teste (SELECT 1) et on les jette jusqu'a en trouver une valide.
+        for attempt in range(pool.maxconn + 1):
+            self.conn = pool.getconn()
+            try:
+                with self.conn.cursor() as c:
+                    c.execute("SELECT 1")
+                self.conn.rollback()
+                break
+            except psycopg2.Error:
+                pool.putconn(self.conn, close=True)
+                if attempt == pool.maxconn:
+                    raise
+        self.cur = self.conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+
+    def execute(self, sql, params=()):
+        self.cur.execute(sql, params)
+        return self.cur
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if exc_type is None:
+            self.conn.commit()
+        else:
+            self.conn.rollback()
+        return False
+
+    def close(self):
+        broken = False
+        try:
+            self.conn.rollback()  # termine toute transaction restee ouverte (lectures)
+        except psycopg2.Error:
+            broken = True
+        finally:
+            try:
+                self.cur.close()
+            except psycopg2.Error:
+                pass
+            get_pool().putconn(self.conn, close=broken or bool(self.conn.closed))
+            _slots.release()
+
 
 def get_db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    return conn
+    return Db()
 
 
 def init_db_if_missing():
-    """Cree la base a partir de schema.sql et seed.sql si le fichier n'existe pas."""
-    if os.path.exists(DB_PATH):
-        return
-    folder = os.path.dirname(os.path.abspath(__file__))
-    conn = sqlite3.connect(DB_PATH)
-    for name in ("schema.sql", "seed.sql"):
-        with open(os.path.join(folder, name), encoding="utf-8") as f:
-            conn.executescript(f.read())
-    conn.commit()
-    conn.close()
+    """Cree les tables a partir de schema_pg.sql si elles n'existent pas (CREATE IF NOT EXISTS)."""
+    db = get_db()
+    try:
+        with db:
+            with open(os.path.join(HERE, "schema_pg.sql"), encoding="utf-8") as f:
+                db.execute(f.read())
+    finally:
+        db.close()
 
 
 def error(message, status):
     return jsonify({"message": message, "error": message}), status
 
 
-def load_order(conn, order_id):
-    row = conn.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
+@app.errorhandler(psycopg2.OperationalError)
+def database_unavailable(_e):
+    # Choix CP (Lab 8, Q4) : sans base joignable, on refuse plutot que de repondre faux
+    return error("Database unavailable.", 503)
+
+
+def num(x):
+    """NUMERIC (Decimal) -> nombre JSON, comme avec SQLite (le contrat d'API dit : number)."""
+    return float(x)
+
+
+def load_order(db, order_id, for_update=False):
+    sql = "SELECT * FROM orders WHERE id = %s" + (" FOR UPDATE" if for_update else "")
+    row = db.execute(sql, (order_id,)).fetchone()
     if row is None:
         return None
-    items = conn.execute(
-        "SELECT product_id, name, price, quantity FROM order_items WHERE order_id = ? ORDER BY id",
+    items = db.execute(
+        "SELECT product_id, name, price, quantity FROM order_items WHERE order_id = %s ORDER BY id",
         (order_id,),
     ).fetchall()
     return {
@@ -79,12 +162,12 @@ def load_order(conn, order_id):
             {
                 "productId": i["product_id"],
                 "name": i["name"],
-                "price": i["price"],
+                "price": num(i["price"]),
                 "quantity": i["quantity"],
             }
             for i in items
         ],
-        "total": row["total"],
+        "total": num(row["total"]),
         "status": row["status"],
         "createdAt": row["created_at"],
     }
@@ -164,20 +247,24 @@ def list_orders():
     user_id = request.args.get("userId")
     if not user_id:
         return error("userId is required.", 400)
-    conn = get_db()
-    ids = conn.execute(
-        "SELECT id FROM orders WHERE user_id = ? ORDER BY created_at DESC", (user_id,)
-    ).fetchall()
-    result = [load_order(conn, r["id"]) for r in ids]
-    conn.close()
+    db = get_db()
+    try:
+        ids = db.execute(
+            "SELECT id FROM orders WHERE user_id = %s ORDER BY created_at DESC", (user_id,)
+        ).fetchall()
+        result = [load_order(db, r["id"]) for r in ids]
+    finally:
+        db.close()
     return jsonify(result)
 
 
 @app.get("/api/orders/<order_id>")
 def get_order(order_id):
-    conn = get_db()
-    order = load_order(conn, order_id)
-    conn.close()
+    db = get_db()
+    try:
+        order = load_order(db, order_id)
+    finally:
+        db.close()
     if order is None:
         return error("Order not found.", 404)
     return jsonify(order)
@@ -224,75 +311,87 @@ def create_order():
     except (requests.RequestException, ConnectionError):
         return error("Inventory service unavailable.", 503)
 
-    # 3) Enregistrement de la commande
+    # 3) Enregistrement de la commande : une seule transaction PostgreSQL
     order_id = str(uuid.uuid4())
-    total = sum(i["price"] * i["quantity"] for i in items)
+    total = round(sum(i["price"] * i["quantity"] for i in items), 2)
     created_at = datetime.now(timezone.utc).isoformat()
-    conn = get_db()
     try:
-        with conn:
-            conn.execute(
-                "INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        db = get_db()
+    except psycopg2.Error:
+        _compensate(stock_items)
+        return error("Could not save the order.", 500)
+    try:
+        with db:
+            db.execute(
+                """INSERT INTO orders (id, user_id, customer_name, customer_address,
+                                       customer_city, total, status, created_at)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
                 (order_id, user_id, name, address, city, total, "PENDING_PAYMENT", created_at),
             )
             for i in items:
-                conn.execute(
-                    "INSERT INTO order_items (order_id, product_id, name, price, quantity) VALUES (?, ?, ?, ?, ?)",
+                db.execute(
+                    """INSERT INTO order_items (order_id, product_id, name, price, quantity)
+                       VALUES (%s, %s, %s, %s, %s)""",
                     (order_id, i["productId"], i["name"], i["price"], i["quantity"]),
                 )
-    except sqlite3.Error:
-        conn.close()
-        try:
-            release_stock(stock_items)  # compensation
-        except requests.RequestException:
-            pass
+        order = load_order(db, order_id)
+    except psycopg2.Error:
+        db.close()
+        _compensate(stock_items)  # compensation : on rend le stock
         return error("Could not save the order.", 500)
-    order = load_order(conn, order_id)
-    conn.close()
+    db.close()
     return jsonify(order), 201
+
+
+def _compensate(stock_items):
+    try:
+        release_stock(stock_items)
+    except requests.RequestException:
+        pass
 
 
 @app.patch("/api/orders/<order_id>/status")
 def update_status(order_id):
     new_status = (request.get_json(silent=True) or {}).get("status")
-    conn = get_db()
-    order = load_order(conn, order_id)
-    if order is None:
-        conn.close()
-        return error("Order not found.", 404)
-    if new_status not in TRANSITIONS.get(order["status"], []):
-        conn.close()
-        return error(f"Invalid transition: {order['status']} -> {new_status}", 400)
-    with conn:
-        conn.execute("UPDATE orders SET status = ? WHERE id = ?", (new_status, order_id))
-    order = load_order(conn, order_id)
-    conn.close()
+    db = get_db()
+    try:
+        with db:
+            # FOR UPDATE : verrouille la ligne, deux changements de statut simultanes
+            # ne peuvent plus se marcher dessus (utile avec plusieurs replicas)
+            order = load_order(db, order_id, for_update=True)
+            if order is None:
+                return error("Order not found.", 404)
+            if new_status not in TRANSITIONS.get(order["status"], []):
+                return error(f"Invalid transition: {order['status']} -> {new_status}", 400)
+            db.execute("UPDATE orders SET status = %s WHERE id = %s", (new_status, order_id))
+        order = load_order(db, order_id)
+    finally:
+        db.close()
     return jsonify(order)
 
 
 @app.post("/api/orders/<order_id>/cancel")
 def cancel_order(order_id):
-    conn = get_db()
-    order = load_order(conn, order_id)
-    if order is None:
-        conn.close()
-        return error("Order not found.", 404)
-    if order["status"] not in ("PENDING_PAYMENT", "PAID"):
-        conn.close()
-        return error("This order cannot be cancelled.", 400)
+    db = get_db()
     try:
-        shipment = get_shipment_status(order_id)
-        if shipment and shipment not in ("PREPARING", "CANCELLED"):
-            conn.close()
-            return error("Cannot cancel an order that has already been shipped.", 400)
-        release_stock([{"productId": i["productId"], "quantity": i["quantity"]} for i in order["items"]])
-    except requests.RequestException:
-        conn.close()
-        return error("A dependent service is unavailable.", 503)
-    with conn:
-        conn.execute("UPDATE orders SET status = 'CANCELLED' WHERE id = ?", (order_id,))
-    order = load_order(conn, order_id)
-    conn.close()
+        with db:
+            order = load_order(db, order_id, for_update=True)
+            if order is None:
+                return error("Order not found.", 404)
+            if order["status"] not in ("PENDING_PAYMENT", "PAID"):
+                return error("This order cannot be cancelled.", 400)
+            try:
+                shipment = get_shipment_status(order_id)
+                if shipment and shipment not in ("PREPARING", "CANCELLED"):
+                    return error("Cannot cancel an order that has already been shipped.", 400)
+                release_stock([{"productId": i["productId"], "quantity": i["quantity"]}
+                               for i in order["items"]])
+            except requests.RequestException:
+                return error("A dependent service is unavailable.", 503)
+            db.execute("UPDATE orders SET status = 'CANCELLED' WHERE id = %s", (order_id,))
+        order = load_order(db, order_id)
+    finally:
+        db.close()
     return jsonify(order)
 
 
