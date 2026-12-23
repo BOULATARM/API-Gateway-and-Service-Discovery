@@ -221,11 +221,86 @@ services:
             time.sleep(15)
     restart: unless-stopped
 
+  # Catalog LAB8: private PostgreSQL; existing partner infrastructure unchanged.
+  catalog-postgres:
+    mem_limit: 256m
+    image: postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    environment:
+      POSTGRES_DB: catalog_db
+      POSTGRES_USER: catalog_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/catalog_admin_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [catalog_admin_password, catalog_app_password]
+    volumes:
+      - catalog_postgres_data:/var/lib/postgresql/data
+      - ./services/catalog-service/docker/postgresql/10-init-catalog.sh:/docker-entrypoint-initdb.d/10-init-catalog.sh:ro
+      - ./services/catalog-service/docker/postgresql/20-catalog.sql:/docker-entrypoint-initdb.d/20-catalog.sql:ro
+    networks: [catalog_database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U catalog_app -d catalog_db']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  catalog-service:
+    mem_limit: 512m
+    build: ./services/catalog-service
+    image: catalog-service:lab8-postgresql
+    environment:
+      SPRING_PROFILES_ACTIVE: postgresql
+      CATALOG_DATABASE_URL: jdbc:postgresql://catalog-postgres:5432/catalog_db?currentSchema=catalog
+      CATALOG_DATABASE_USER: catalog_app
+      CATALOG_DATABASE_PASSWORD_FILE: /run/secrets/catalog_app_password
+      MSOA_JWT_SECRET: ${MSOA_JWT_SECRET:?Catalog shared Base64 HS256 key required}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      CATALOG_EVENTS_TOPIC: catalog-events
+      CATALOG_KAFKA_MAX_BLOCK_MS: ${CATALOG_KAFKA_MAX_BLOCK_MS:-10000}
+      CATALOG_KAFKA_REQUEST_TIMEOUT_MS: ${CATALOG_KAFKA_REQUEST_TIMEOUT_MS:-5000}
+      CATALOG_KAFKA_DELIVERY_TIMEOUT_MS: ${CATALOG_KAFKA_DELIVERY_TIMEOUT_MS:-20000}
+    secrets: [catalog_app_password]
+    ports:
+      - "127.0.0.1:${CATALOG_HTTP_PORT:-18092}:8082"
+    networks: [default, catalog_database]
+    depends_on:
+      catalog-postgres:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  catalog-registration:
+    image: catalog-service:lab8-postgresql
+    entrypoint: [/bin/sh, /app/docker/register-catalog.sh]
+    command: []
+    environment:
+      CATALOG_GATEWAY_URL: http://gateway:8080
+      CATALOG_SERVICE_URL: http://catalog-service:8082
+    healthcheck:
+      disable: true
+    networks: [default]
+    depends_on:
+      catalog-service:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+    restart: unless-stopped
+
 networks:
+  catalog_database:
+    internal: true
   default:
     driver: bridge
 
 volumes:
+  catalog_postgres_data:
   postgres_data:
   kafka_data:
   rabbitmq_data:
+
+secrets:
+  catalog_admin_password:
+    file: ${CATALOG_POSTGRES_ADMIN_PASSWORD_FILE:?Catalog private admin password file required}
+  catalog_app_password:
+    file: ${CATALOG_POSTGRES_APP_PASSWORD_FILE:?Catalog private app password file required}

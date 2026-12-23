@@ -78,7 +78,9 @@ public class ProductService {
 
     @Transactional(transactionManager = "transactionManager")
     public Product updateProduct(Long id, UpdateProductRequest request) {
-        Product before = getProductById(id);
+        Product before = repository.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Product not found: " + id));
         if (repository.update(id, request) == 0) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Product not found: " + id);
@@ -90,7 +92,9 @@ public class ProductService {
 
     @Transactional(transactionManager = "transactionManager")
     public void deleteProduct(Long id) {
-        Product before = getProductById(id);
+        Product before = repository.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Product not found: " + id));
         if (repository.deleteById(id) == 0) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Product not found: " + id);
