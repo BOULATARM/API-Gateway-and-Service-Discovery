@@ -1,0 +1,6 @@
+*.log
+PREUVES*.json
+compose-partners-before.json
+*.jar
+__pycache__/
+*.pyc
