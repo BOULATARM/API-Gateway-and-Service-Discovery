@@ -3,3 +3,4 @@ flask-cors
 requests
 grpcio
 grpcio-tools
+psycopg2-binary
