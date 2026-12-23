@@ -287,6 +287,72 @@ services:
         condition: service_started
     restart: unless-stopped
 
+  # LAB 8 Order : PostgreSQL prive (une base par microservice) + service Order
+  orders-postgres:
+    mem_limit: 256m
+    image: postgres:16
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: ${ORDERS_DB_PASSWORD:?ORDERS_DB_PASSWORD required}
+      POSTGRES_DB: ordersdb
+    volumes:
+      - orders_pg_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${ORDERS_DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U orders -d ordersdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  orders-service:
+    build: ./services/order-service
+    image: rachidaaitsiali/orders-service:2.0
+    environment:
+      STANDALONE: "1"
+      DATABASE_URL: postgresql://orders:${ORDERS_DB_PASSWORD:?ORDERS_DB_PASSWORD required}@orders-postgres:5432/ordersdb
+    depends_on:
+      orders-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8084),3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  orders-registration:
+    image: python:3.12-slim
+    depends_on:
+      gateway:
+        condition: service_started
+      orders-service:
+        condition: service_healthy
+    command:
+      - python
+      - -c
+      - |
+        import json
+        import time
+        import urllib.request
+
+        service = {"name": "orders-service", "address": "http://orders-service:8084"}
+
+        while True:
+            try:
+                request = urllib.request.Request(
+                    "http://gateway:8080/registry/register",
+                    data=json.dumps(service).encode(),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(request, timeout=5) as response:
+                    print(response.status, service["name"], flush=True)
+            except Exception as exc:
+                print("Registration:", service["name"], exc, flush=True)
+            time.sleep(15)
+    restart: unless-stopped
 networks:
   catalog_database:
     internal: true
@@ -295,6 +361,7 @@ networks:
 
 volumes:
   catalog_postgres_data:
+  orders_pg_data:
   postgres_data:
   kafka_data:
   rabbitmq_data:
