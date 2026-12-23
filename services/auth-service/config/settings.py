@@ -1,4 +1,4 @@
-﻿
+
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -18,8 +18,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # Local development only
-DEBUG = True
-
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() in ("true", "1", "yes")
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "auth-service"]
 
 # ======================================
@@ -86,13 +85,27 @@ ASGI_APPLICATION = "config.asgi.application"
 # DATABASE - SQLITE
 # ======================================
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
-}
+# DATABASE CONFIGURATION - LAB 8
 
+if os.environ.get("POSTGRES_HOST"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ["POSTGRES_DB"],
+            "USER": os.environ["POSTGRES_USER"],
+            "PASSWORD": os.environ["POSTGRES_PASSWORD"],
+            "HOST": os.environ["POSTGRES_HOST"],
+            "PORT": os.environ.get("POSTGRES_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+        }
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 # ======================================
 # PASSWORD VALIDATION
 # ======================================
@@ -153,6 +166,12 @@ CORS_ALLOWED_ORIGINS = [
 
 CORS_URLS_REGEX = r"^/api/"
 
+# KAFKA CONFIGURATION - LAB 8
 
+KAFKA_BOOTSTRAP_SERVERS = os.environ.get(
+    "KAFKA_BOOTSTRAP_SERVERS", ""
+)
 
-
+KAFKA_AUTH_TOPIC = os.environ.get(
+    "KAFKA_AUTH_TOPIC", "auth-events"
+)

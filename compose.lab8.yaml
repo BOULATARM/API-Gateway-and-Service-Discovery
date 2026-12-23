@@ -1,0 +1,306 @@
+name: dsbd-lab8
+
+x-auth-env: &auth-env
+  DJANGO_SECRET_KEY: ${AUTH_SECRET_KEY:?AUTH_SECRET_KEY required}
+  DJANGO_DEBUG: "False"
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: auth_db
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: ${LAB8_POSTGRES_PASSWORD:?LAB8_POSTGRES_PASSWORD required}
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  KAFKA_AUTH_TOPIC: auth-events
+
+x-shipping-env: &shipping-env
+  DJANGO_SECRET_KEY: ${SHIPPING_SECRET_KEY:?SHIPPING_SECRET_KEY required}
+  DJANGO_DEBUG: "False"
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: shipping_db
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: ${LAB8_POSTGRES_PASSWORD:?LAB8_POSTGRES_PASSWORD required}
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  KAFKA_SHIPPING_TOPIC: shipping-events
+
+services:
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${LAB8_POSTGRES_PASSWORD:?LAB8_POSTGRES_PASSWORD required}
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/lab8/postgres/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  kafka:
+    image: apache/kafka:4.4.0
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://127.0.0.1:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: "168"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 30s
+    restart: unless-stopped
+
+  kafka-init:
+    image: apache/kafka:4.4.0
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for topic in auth-events shipping-events catalog-events; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic "$$topic" --partitions 1 --replication-factor 1 --config retention.ms=604800000
+        done
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: "no"
+
+  rabbitmq:
+    image: rabbitmq:4.4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?RABBITMQ_USER required}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD required}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+
+  auth-migrate:
+    build: ./services/auth-service
+    image: dsbd-auth:lab8-compose
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    environment: *auth-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  shipping-migrate:
+    build: ./services/shipping-service
+    image: dsbd-shipping:lab8-compose
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    environment: *shipping-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  auth:
+    build: ./services/auth-service
+    image: dsbd-auth:lab8-compose
+    environment: *auth-env
+    networks:
+      default:
+        aliases:
+          - auth-service
+    depends_on:
+      auth-migrate:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8081),3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  shipping:
+    build: ./services/shipping-service
+    image: dsbd-shipping:lab8-compose
+    environment: *shipping-env
+    networks:
+      default:
+        aliases:
+          - shipping-service
+    depends_on:
+      shipping-migrate:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',9192),3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  shipping-consumer:
+    image: dsbd-shipping:lab8-compose
+    command: ["python", "manage.py", "consume_payments"]
+    environment:
+      <<: *shipping-env
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_USER:?RABBITMQ_USER required}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD required}
+    depends_on:
+      shipping:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  gateway:
+    build: ./api-gateway
+    image: dsbd-gateway:lab8-compose
+    ports:
+      - "127.0.0.1:18091:8080"
+    depends_on:
+      auth:
+        condition: service_healthy
+      shipping:
+        condition: service_healthy
+    restart: unless-stopped
+
+  service-registration:
+    image: python:3.12-slim
+    depends_on:
+      gateway:
+        condition: service_started
+    command:
+      - python
+      - -c
+      - |
+        import json
+        import time
+        import urllib.request
+
+        services = [
+            {"name": "auth-service", "address": "http://auth-service:8081"},
+            {"name": "shipping-service", "address": "http://shipping-service:9192"},
+        ]
+
+        while True:
+            for service in services:
+                try:
+                    request = urllib.request.Request(
+                        "http://gateway:8080/registry/register",
+                        data=json.dumps(service).encode(),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(request, timeout=5) as response:
+                        print(response.status, service["name"], flush=True)
+                except Exception as exc:
+                    print("Registration:", service["name"], exc, flush=True)
+            time.sleep(15)
+    restart: unless-stopped
+
+  # Catalog LAB8: private PostgreSQL; existing partner infrastructure unchanged.
+  catalog-postgres:
+    mem_limit: 256m
+    image: postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    environment:
+      POSTGRES_DB: catalog_db
+      POSTGRES_USER: catalog_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/catalog_admin_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [catalog_admin_password, catalog_app_password]
+    volumes:
+      - catalog_postgres_data:/var/lib/postgresql/data
+      - ./services/catalog-service/docker/postgresql/10-init-catalog.sh:/docker-entrypoint-initdb.d/10-init-catalog.sh:ro
+      - ./services/catalog-service/docker/postgresql/20-catalog.sql:/docker-entrypoint-initdb.d/20-catalog.sql:ro
+    networks: [catalog_database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U catalog_app -d catalog_db']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  catalog-service:
+    mem_limit: 512m
+    build: ./services/catalog-service
+    image: catalog-service:lab8-postgresql
+    environment:
+      SPRING_PROFILES_ACTIVE: postgresql
+      CATALOG_DATABASE_URL: jdbc:postgresql://catalog-postgres:5432/catalog_db?currentSchema=catalog
+      CATALOG_DATABASE_USER: catalog_app
+      CATALOG_DATABASE_PASSWORD_FILE: /run/secrets/catalog_app_password
+      MSOA_JWT_SECRET: ${MSOA_JWT_SECRET:?Catalog shared Base64 HS256 key required}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      CATALOG_EVENTS_TOPIC: catalog-events
+      CATALOG_KAFKA_MAX_BLOCK_MS: ${CATALOG_KAFKA_MAX_BLOCK_MS:-10000}
+      CATALOG_KAFKA_REQUEST_TIMEOUT_MS: ${CATALOG_KAFKA_REQUEST_TIMEOUT_MS:-5000}
+      CATALOG_KAFKA_DELIVERY_TIMEOUT_MS: ${CATALOG_KAFKA_DELIVERY_TIMEOUT_MS:-20000}
+    secrets: [catalog_app_password]
+    ports:
+      - "127.0.0.1:${CATALOG_HTTP_PORT:-18092}:8082"
+    networks: [default, catalog_database]
+    depends_on:
+      catalog-postgres:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  catalog-registration:
+    image: catalog-service:lab8-postgresql
+    entrypoint: [/bin/sh, /app/docker/register-catalog.sh]
+    command: []
+    environment:
+      CATALOG_GATEWAY_URL: http://gateway:8080
+      CATALOG_SERVICE_URL: http://catalog-service:8082
+    healthcheck:
+      disable: true
+    networks: [default]
+    depends_on:
+      catalog-service:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+    restart: unless-stopped
+
+networks:
+  catalog_database:
+    internal: true
+  default:
+    driver: bridge
+
+volumes:
+  catalog_postgres_data:
+  postgres_data:
+  kafka_data:
+  rabbitmq_data:
+
+secrets:
+  catalog_admin_password:
+    file: ${CATALOG_POSTGRES_ADMIN_PASSWORD_FILE:?Catalog private admin password file required}
+  catalog_app_password:
+    file: ${CATALOG_POSTGRES_APP_PASSWORD_FILE:?Catalog private app password file required}

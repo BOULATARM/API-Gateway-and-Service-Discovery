@@ -3,6 +3,7 @@ package com.msoa.catalog.repository;
 import com.msoa.catalog.dto.UpdateProductRequest;
 import com.msoa.catalog.model.Product;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
@@ -15,8 +16,12 @@ public class ProductRepository {
 
     private final JdbcTemplate jdbcTemplate;
 
-    public ProductRepository(JdbcTemplate jdbcTemplate) {
+    private final boolean lockWrites;
+
+    public ProductRepository(JdbcTemplate jdbcTemplate,
+            @Value("${catalog.database.lock-writes:false}") boolean lockWrites) {
         this.jdbcTemplate = jdbcTemplate;
+        this.lockWrites = lockWrites;
     }
 
     public List<Product> findAll() {
@@ -61,7 +66,7 @@ public class ProductRepository {
             sortColumn = "id";
         } else {
             sortColumn = switch (sort) {
-                case "name" -> "name COLLATE NOCASE";
+                case "name" -> "LOWER(name)";
                 case "price" -> "price";
                 default -> throw new IllegalArgumentException("Unsupported sort column");
             };
@@ -81,6 +86,15 @@ public class ProductRepository {
     }
 
     public Optional<Product> findById(Long id) {
+        return findById(id, false);
+    }
+
+    /** Called inside the service write transaction; PostgreSQL snapshots are serialized per row. */
+    public Optional<Product> findByIdForUpdate(Long id) {
+        return findById(id, lockWrites);
+    }
+
+    private Optional<Product> findById(Long id, boolean forUpdate) {
         String sql = """
                 SELECT id, name, category, price,
                        image, description
@@ -88,7 +102,7 @@ public class ProductRepository {
                 WHERE id = ?
                 """;
 
-        return jdbcTemplate.query(sql,
+        return jdbcTemplate.query(sql + (forUpdate ? " FOR UPDATE" : ""),
                 (rs, rowNum) -> mapProduct(rs), id)
                 .stream()
                 .findFirst();

@@ -2,6 +2,15 @@
 set -eu
 database_url="${SPRING_DATASOURCE_URL:-${CATALOG_DATABASE_URL:-jdbc:sqlite:/app/data/catalog.db}}"
 case "$database_url" in
+    jdbc:postgresql:*)
+        # PostgreSQL is provisioned/migrated separately: no SQLite initialization.
+        export SPRING_DATASOURCE_URL="$database_url"
+        if [ -n "${CATALOG_DATABASE_PASSWORD_FILE:-}" ]; then
+            CATALOG_DATABASE_PASSWORD="$(cat "$CATALOG_DATABASE_PASSWORD_FILE")"
+            export CATALOG_DATABASE_PASSWORD
+        fi
+        exec "$@"
+        ;;
     jdbc:sqlite:/*) database="${database_url#jdbc:sqlite:}" ;;
     *) echo "Container SQLite URL must reference an absolute file path" >&2; exit 1 ;;
 esac

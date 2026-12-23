@@ -1,0 +1,5 @@
+# Isolated validation only; broker connection is attached with a unique alias by the recipe.
+services:
+  catalog-service:
+    environment:
+      CATALOG_EVENTS_TOPIC: ${CATALOG_VALIDATION_TOPIC:?Unique recipe topic required}

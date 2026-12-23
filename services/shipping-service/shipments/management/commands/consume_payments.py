@@ -8,6 +8,7 @@ import pika
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from shipments.models import Shipment
+from shipments.kafka_producer import publish_shipment_created
 
 
 # RabbitMQ configuration
@@ -62,7 +63,7 @@ def create_shipment(body):
                 f"Champ adresse manquant : {field}"
             )
 
-    # Create shipment in SQLite
+    # Create shipment in the configured database
     with transaction.atomic():
 
         shipment, created = Shipment.objects.get_or_create(
@@ -78,6 +79,9 @@ def create_shipment(body):
                 "status": "PREPARING",
             },
         )
+
+        if created:
+            publish_shipment_created(shipment)
 
     return shipment, created
 
