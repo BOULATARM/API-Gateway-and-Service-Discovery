@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: auth
-          image: dsbd-auth:lab8-final
+          image: dsbd-auth:lab9-jwt
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8081

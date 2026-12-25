@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: shipping
-          image: dsbd-shipping:lab8-final
+          image: dsbd-shipping:lab9-jwt-v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9192
@@ -35,6 +35,16 @@ spec:
                 secretKeyRef:
                   name: shipping-secret
                   key: DJANGO_SECRET_KEY
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secret
+                  key: DJANGO_SECRET_KEY
+            - name: ORDER_SERVICE_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: order-shipping-jwt-secret
+                  key: ORDER_SERVICE_JWT_SECRET
             - name: POSTGRES_HOST
               value: postgres-service
             - name: POSTGRES_PORT

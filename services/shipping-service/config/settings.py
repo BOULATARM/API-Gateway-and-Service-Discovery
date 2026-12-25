@@ -149,3 +149,21 @@ KAFKA_BOOTSTRAP_SERVERS = os.environ.get(
 KAFKA_SHIPPING_TOPIC = os.environ.get(
     "KAFKA_SHIPPING_TOPIC", "shipping-events"
 )
+
+# JWT SECURITY CONFIGURATION - LAB 9
+
+JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "")
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "shipments.authentication.JWTAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "shipments.authentication.IsShippingAdmin",
+    ],
+}
+
+# LAB9 - Internal Order service authentication
+ORDER_SERVICE_JWT_SECRET = os.environ.get(
+    "ORDER_SERVICE_JWT_SECRET", ""
+)

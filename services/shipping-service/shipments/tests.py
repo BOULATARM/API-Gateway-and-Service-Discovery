@@ -15,6 +15,34 @@ class ShippingKafkaTests(TestCase):
 
     def setUp(self):
         self.client = APIClient()
+
+        from datetime import datetime, timedelta, timezone
+        import jwt
+
+        self.jwt_secret = "lab9-test-only-secret-key-32-bytes-minimum"
+
+        self.settings_override = self.settings(
+            JWT_SECRET_KEY=self.jwt_secret
+        )
+        self.settings_override.enable()
+        self.addCleanup(self.settings_override.disable)
+
+        now = datetime.now(timezone.utc)
+
+        token = jwt.encode(
+            {
+                "sub": "lab9-test-admin",
+                "role": "ADMIN",
+                "iat": now,
+                "exp": now + timedelta(hours=1),
+            },
+            self.jwt_secret,
+            algorithm="HS256",
+        )
+
+        self.client.credentials(
+            HTTP_AUTHORIZATION="Bearer " + token
+        )
         self.url = "/api/shipments"
 
         self.payload = {

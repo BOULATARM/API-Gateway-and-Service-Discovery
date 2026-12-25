@@ -71,7 +71,24 @@ class ShipmentListCreateView(APIView):
         )
 
 
+from .authentication import (
+    JWTAuthentication,
+    OrderServiceAuthentication,
+    OrderServicePrincipal,
+    IsShippingAdminOrOrderReader,
+)
+
+
 class ShipmentByOrderView(APIView):
+
+    authentication_classes = [
+        OrderServiceAuthentication,
+        JWTAuthentication,
+    ]
+
+    permission_classes = [
+        IsShippingAdminOrOrderReader,
+    ]
 
     def get(self, request, order_id):
         shipment = Shipment.objects.filter(
@@ -83,6 +100,12 @@ class ShipmentByOrderView(APIView):
                 {"message": "Expédition introuvable."},
                 status=status.HTTP_404_NOT_FOUND
             )
+
+        if isinstance(request.user, OrderServicePrincipal):
+            return Response({
+                "orderId": shipment.order_id,
+                "status": shipment.status,
+            })
 
         return Response(
             ShipmentSerializer(shipment).data
