@@ -53,9 +53,16 @@ class OrderServiceSecurityTests(TestCase):
             headers={"typ": "service+jwt"},
         )
 
-    def authenticate(self, token):
+    def authenticate(
+        self,
+        token,
+        verified="SUCCESS",
+        identity="CN=order-service",
+    ):
         self.client.credentials(
-            HTTP_AUTHORIZATION="Bearer " + token
+            HTTP_AUTHORIZATION="Bearer " + token,
+            HTTP_X_MTLS_VERIFIED=verified,
+            HTTP_X_MTLS_IDENTITY=identity,
         )
 
     def test_valid_service_token(self):
@@ -186,3 +193,42 @@ class OrderServiceSecurityTests(TestCase):
         self.assertEqual(
             self.client.get(self.url).status_code, 401
         )
+
+    def test_service_token_without_mtls_headers(self):
+        self.client.credentials(
+            HTTP_AUTHORIZATION="Bearer " + self.make_token()
+        )
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 401)
+
+    def test_unverified_mtls_connection(self):
+        self.authenticate(
+            self.make_token(),
+            verified="NONE",
+        )
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 401)
+
+    def test_invalid_mtls_identity(self):
+        self.authenticate(
+            self.make_token(),
+            identity="CN=unknown-service",
+        )
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 401)
+
+    def test_missing_mtls_identity(self):
+        self.authenticate(
+            self.make_token(),
+            identity="",
+        )
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 401)
+
+    def test_forged_headers_from_remote_client(self):
+        self.authenticate(self.make_token())
+        response = self.client.get(
+            self.url,
+            REMOTE_ADDR="10.0.0.50",
+        )
+        self.assertEqual(response.status_code, 401)

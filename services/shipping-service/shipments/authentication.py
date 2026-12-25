@@ -118,6 +118,21 @@ class OrderServiceAuthentication(BaseAuthentication):
         if token_header.get("typ") != "service+jwt":
             return None
 
+        if request.META.get("REMOTE_ADDR") != "127.0.0.1":
+            raise AuthenticationFailed(
+                "Trusted local proxy required."
+            )
+
+        if request.META.get("HTTP_X_MTLS_VERIFIED") != "SUCCESS":
+            raise AuthenticationFailed(
+                "Verified mTLS connection required."
+            )
+
+        if request.META.get("HTTP_X_MTLS_IDENTITY") != "CN=order-service":
+            raise AuthenticationFailed(
+                "Invalid mTLS client identity."
+            )
+
         secret = settings.ORDER_SERVICE_JWT_SECRET
 
         if not secret or secret == settings.JWT_SECRET_KEY:

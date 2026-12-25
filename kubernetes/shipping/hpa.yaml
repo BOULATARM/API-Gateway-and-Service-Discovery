@@ -10,9 +10,10 @@ spec:
   minReplicas: 1
   maxReplicas: 6
   metrics:
-    - type: Resource
-      resource:
+    - type: ContainerResource
+      containerResource:
         name: cpu
+        container: shipping
         target:
           type: Utilization
           averageUtilization: 70

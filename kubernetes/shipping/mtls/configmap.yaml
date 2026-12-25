@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shipping-mtls-nginx-config
+data:
+  nginx.conf: |
+    events {
+        worker_connections 1024;
+    }
+
+    http {
+        server_tokens off;
+
+        upstream django_shipping {
+            server 127.0.0.1:9192;
+        }
+
+        server {
+            listen 9080;
+
+            location = /healthz {
+                return 200 "OK";
+            }
+
+            location / {
+                proxy_pass http://django_shipping;
+
+                proxy_set_header Host shipping-service;
+                proxy_set_header Authorization $http_authorization;
+
+                proxy_set_header X-MTLS-Verified "";
+                proxy_set_header X-MTLS-Identity "";
+            }
+        }
+
+        server {
+            listen 9443 ssl;
+            server_name shipping-mtls-service;
+
+            ssl_certificate /etc/mtls/server/tls.crt;
+            ssl_certificate_key /etc/mtls/server/tls.key;
+
+            ssl_client_certificate /etc/mtls/ca/ca.crt;
+            ssl_verify_client on;
+            ssl_verify_depth 1;
+
+            ssl_protocols TLSv1.2 TLSv1.3;
+
+            if ($ssl_client_s_dn != "CN=order-service") {
+                return 403;
+            }
+
+            location ~ ^/api/shipments/order/[^/]+$ {
+                if ($request_method != GET) {
+                    return 405;
+                }
+
+                proxy_pass http://django_shipping;
+
+                proxy_set_header Host shipping-service;
+                proxy_set_header Authorization $http_authorization;
+
+                proxy_set_header X-MTLS-Verified $ssl_client_verify;
+                proxy_set_header X-MTLS-Identity $ssl_client_s_dn;
+            }
+
+            location / {
+                return 403;
+            }
+        }
+    }

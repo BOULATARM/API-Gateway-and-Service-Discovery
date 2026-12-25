@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: shipping
-          image: dsbd-shipping:lab9-jwt-v2
+          image: dsbd-shipping:lab9-mtls
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9192
@@ -62,13 +62,17 @@ spec:
             - python
             - manage.py
             - runserver
-            - 0.0.0.0:9192
+            - 127.0.0.1:9192
             - --noreload
           readinessProbe:
-            tcpSocket:
-              port: 9192
+            exec:
+              command:
+                - python
+                - -c
+                - "import socket; socket.create_connection(('127.0.0.1', 9192), 2).close()"
             initialDelaySeconds: 5
-            periodSeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 3
           resources:
             requests:
               cpu: "200m"
@@ -76,3 +80,47 @@ spec:
             limits:
               cpu: "500m"
               memory: "384Mi"
+
+        - name: nginx-mtls
+          image: nginx:stable
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http-proxy
+              containerPort: 9080
+            - name: https-mtls
+              containerPort: 9443
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 9080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          volumeMounts:
+            - name: mtls-nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+              readOnly: true
+            - name: mtls-server
+              mountPath: /etc/mtls/server
+              readOnly: true
+            - name: mtls-ca
+              mountPath: /etc/mtls/ca
+              readOnly: true
+      volumes:
+        - name: mtls-nginx-config
+          configMap:
+            name: shipping-mtls-nginx-config
+        - name: mtls-server
+          secret:
+            secretName: shipping-mtls-server
+            defaultMode: 256
+        - name: mtls-ca
+          secret:
+            secretName: lab9-mtls-ca
