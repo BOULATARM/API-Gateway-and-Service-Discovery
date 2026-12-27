@@ -21,10 +21,11 @@ spec:
     spec:
       containers:
         - name: auth
-          image: dsbd-auth:lab9-jwt
+          image: dsbd-auth:lab9-oauth2-v8
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 8081
+            - name: django-local
+              containerPort: 8081
           env:
             - name: KAFKA_BOOTSTRAP_SERVERS
               value: "kafka:9092"
@@ -52,13 +53,17 @@ spec:
             - python
             - manage.py
             - runserver
-            - 0.0.0.0:8081
+            - 127.0.0.1:8081
             - --noreload
           readinessProbe:
-            tcpSocket:
-              port: 8081
+            exec:
+              command:
+                - python
+                - -c
+                - "import socket; socket.create_connection(('127.0.0.1', 8081), 2).close()"
             initialDelaySeconds: 5
-            periodSeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 3
           resources:
             requests:
               cpu: "200m"
@@ -66,3 +71,42 @@ spec:
             limits:
               cpu: "500m"
               memory: "384Mi"
+
+        - name: nginx-oauth
+          image: nginx:stable
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http-proxy
+              containerPort: 9080
+            - name: https-oauth
+              containerPort: 9443
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 9080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          volumeMounts:
+            - name: oauth-nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+              readOnly: true
+            - name: oauth-tls
+              mountPath: /etc/oauth-tls
+              readOnly: true
+
+      volumes:
+        - name: oauth-nginx-config
+          configMap:
+            name: auth-oauth-nginx-config
+        - name: oauth-tls
+          secret:
+            secretName: auth-oauth-tls
+            defaultMode: 256

@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "corsheaders",
+    "oauth2_provider",
 
     # User microservice
     "users",
@@ -175,3 +176,22 @@ KAFKA_BOOTSTRAP_SERVERS = os.environ.get(
 KAFKA_AUTH_TOPIC = os.environ.get(
     "KAFKA_AUTH_TOPIC", "auth-events"
 )
+
+
+# ======================================
+# OAUTH2 CONFIGURATION - LAB 9
+# ======================================
+
+OAUTH2_PROVIDER = {
+    "ACCESS_TOKEN_EXPIRE_SECONDS": 300,
+    "SCOPES": {
+        "payments:read": "Read payment information",
+        "inventory:read": "Read inventory information",
+        "inventory:write": "Update inventory stock",
+        "products:write": "Create and update owned products",
+    },
+    "DEFAULT_SCOPES": [],
+    "OAUTH2_VALIDATOR_CLASS": "users.oauth_validator.Lab9OAuth2Validator",
+    "SCOPES_BACKEND_CLASS": "users.oauth_scopes.ClientScopes",
+    "OIDC_ENABLED": False,
+}
