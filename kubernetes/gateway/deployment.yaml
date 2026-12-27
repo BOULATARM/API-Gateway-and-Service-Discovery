@@ -14,10 +14,15 @@ spec:
     spec:
       containers:
         - name: gateway
-          image: dsbd-gateway:lab9
+          image: dsbd-gateway:lab9-v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
+          env:
+            - name: GATEWAY_STATIC_SERVICES
+              value: '{"auth-service":"http://auth-service:8081","shipping-service":"http://shipping-service:9192"}'
+            - name: GATEWAY_ALLOW_DYNAMIC_REGISTRATION
+              value: "false"
           readinessProbe:
             httpGet:
               path: /health
