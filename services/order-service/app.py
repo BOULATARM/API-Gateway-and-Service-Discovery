@@ -6,8 +6,11 @@ from datetime import datetime, timezone
 import psycopg2
 import psycopg2.extras
 import requests
-from flask import Flask, jsonify, request
+from flask import Flask, g, jsonify, request
 from flask_cors import CORS
+
+# Lab 9 : verification des jetons JWT (fichier auth_jwt.py, a cote de app.py)
+from auth_jwt import admin_required, jwt_required, owns
 from psycopg2.pool import ThreadedConnectionPool
 
 app = Flask(__name__)
@@ -243,10 +246,14 @@ def health():
 
 
 @app.get("/api/orders")
+@jwt_required
 def list_orders():
     user_id = request.args.get("userId")
     if not user_id:
         return error("userId is required.", 400)
+    # un client ne voit que SES commandes ; l'administrateur voit tout
+    if user_id != g.user_id and not g.is_admin:
+        return error("Forbidden: you can only list your own orders.", 403)
     db = get_db()
     try:
         ids = db.execute(
@@ -259,6 +266,7 @@ def list_orders():
 
 
 @app.get("/api/orders/<order_id>")
+@jwt_required
 def get_order(order_id):
     db = get_db()
     try:
@@ -267,18 +275,23 @@ def get_order(order_id):
         db.close()
     if order is None:
         return error("Order not found.", 404)
+    if not owns(order["userId"]):
+        return error("Forbidden: this order belongs to another user.", 403)
     return jsonify(order)
 
 
 @app.post("/api/orders")
+@jwt_required
 def create_order():
     data = request.get_json(silent=True) or {}
-    user_id = data.get("userId")
+    # l'identite vient du JETON, pas du corps de la requete
+    body_user = data.get("userId")
+    if body_user and body_user != g.user_id and not g.is_admin:
+        return error("Forbidden: you can only create orders for yourself.", 403)
+    user_id = body_user if (g.is_admin and body_user) else g.user_id
     customer = data.get("customer") or {}
     raw_items = data.get("items") or []
 
-    if not user_id:
-        return error("Authentication required.", 401)
     if not raw_items:
         return error("Cannot create an empty order.", 400)
     name, address, city = customer.get("name"), customer.get("address"), customer.get("city")
@@ -351,6 +364,7 @@ def _compensate(stock_items):
 
 
 @app.patch("/api/orders/<order_id>/status")
+@admin_required
 def update_status(order_id):
     new_status = (request.get_json(silent=True) or {}).get("status")
     db = get_db()
@@ -371,6 +385,7 @@ def update_status(order_id):
 
 
 @app.post("/api/orders/<order_id>/cancel")
+@jwt_required
 def cancel_order(order_id):
     db = get_db()
     try:
@@ -378,6 +393,8 @@ def cancel_order(order_id):
             order = load_order(db, order_id, for_update=True)
             if order is None:
                 return error("Order not found.", 404)
+            if not owns(order["userId"]):
+                return error("Forbidden: this order belongs to another user.", 403)
             if order["status"] not in ("PENDING_PAYMENT", "PAID"):
                 return error("This order cannot be cancelled.", 400)
             try:
@@ -396,6 +413,8 @@ def cancel_order(order_id):
 
 
 if __name__ == "__main__":
+    if not os.getenv("JWT_SECRET"):
+        print("ATTENTION : JWT_SECRET n'est pas defini, toutes les routes protegees repondront 500.")
     init_db_if_missing()
     app.run(
         host="0.0.0.0",
