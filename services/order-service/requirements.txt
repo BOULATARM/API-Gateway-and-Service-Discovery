@@ -4,3 +4,5 @@ requests
 grpcio
 grpcio-tools
 psycopg2-binary
+
+PyJWT
