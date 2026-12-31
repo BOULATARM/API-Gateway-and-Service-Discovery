@@ -311,6 +311,7 @@ services:
     image: rachidaaitsiali/orders-service:2.0
     environment:
       STANDALONE: "1"
+      JWT_SECRET: ${AUTH_SECRET_KEY:?AUTH_SECRET_KEY required}
       DATABASE_URL: postgresql://orders:${ORDERS_DB_PASSWORD:?ORDERS_DB_PASSWORD required}@orders-postgres:5432/ordersdb
     depends_on:
       orders-postgres:
