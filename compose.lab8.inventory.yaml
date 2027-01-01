@@ -1,0 +1,14 @@
+services:
+  inventory-service:
+    ports: !reset []
+  grpc:
+    ports: !reset []
+  registration:
+    profiles: !reset []
+    depends_on: !override
+      inventory-service: {condition: service_healthy}
+
+networks:
+  edge:
+    external: true
+    name: ${LAB8_NETWORK:?Specify the existing LAB8 default network}

@@ -1,0 +1,9 @@
+services:
+  orders-service:
+    environment:
+      STANDALONE: "0"
+      USE_GRPC: "1"
+      INVENTORY_URL: http://inventory-service:8083
+      INVENTORY_GRPC_ADDRESS: grpc:50051
+      CATALOG_URL: http://catalog-service:8082
+      SHIPPING_URL: http://shipping-service:9192
